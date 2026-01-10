@@ -3,6 +3,25 @@ import { api } from "./api";
 import "./App.css";
 
 function App() {
+  // Test CORS
+
+  const callApiF8 = async () => {
+    const urlF8 =
+      "/bypass-cors?url=https://api-gateway.fullstack.edu.vn/api/analytics";
+    try {
+      const { data } = await api.get(urlF8);
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    callApiF8();
+  }, []);
+
+  // Main app
+
   const [todos, setTodos] = useState([]);
 
   const fetchTodos = async () => {
